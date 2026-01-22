@@ -1,0 +1,7 @@
+
+---
+- name: Ensure sshd_config.d exists
+  file:
+    path: /etc/ssh/sshd_config.d
+    state: directory
+    mode: '0755'

@@ -1,0 +1,30 @@
+---
+- name: Create user vke
+  user:
+    name: "{{ vke_user }}"
+    password: "{{ vke_password_hash }}"
+    shell: /bin/bash
+    groups: sudo
+    append: true
+    state: present
+    create_home: true
+
+- name: Allow vke passwordless sudo
+  copy:
+    dest: /etc/sudoers.d/90-vke
+    owner: root
+    group: root
+    mode: '0440'
+    content: |
+      {{ vke_user }} ALL=(ALL) NOPASSWD:ALL
+
+- name: Allow SSH password for vke only
+  copy:
+    dest: /etc/ssh/sshd_config.d/070_vke.conf
+    owner: root
+    group: root
+    mode: '0644'
+    content: |
+      Match User {{ vke_user }}
+          PasswordAuthentication yes
+          PubkeyAuthentication yes

@@ -1,0 +1,7 @@
+
+---
+vke_user: vke
+vke_password_hash: "$6$sOWsoEN48dzNiIvm$HW2uguG1ToWxVjSzERvFSaWGIBUXxpkxLC5hNvuqaE26bmJYg9IHK.gO8f2CxiAc94YXftZqRVyF71OWv5dSc1"
+root_authorized_keys:
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFl3eLVcx3FJZDMkCJc/NXmBDg1tVyZIie+oBg76STV3 vke-capi"
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOiyMaguIB8040dFqGbTZi3RdTGRh4wUNloylUmItdva root-capi"

@@ -1,0 +1,26 @@
+---
+- name: Disable root SSH password login
+  copy:
+    dest: /etc/ssh/sshd_config.d/099_root.conf
+    owner: root
+    group: root
+    mode: '0644'
+    content: |
+      Match User root
+          PasswordAuthentication no
+          PubkeyAuthentication yes
+          PermitRootLogin prohibit-password
+
+- name: Ensure root authorized_keys directory
+  file:
+    path: /root/.ssh
+    state: directory
+    owner: root
+    group: root
+    mode: '0700'
+
+- name: Install root authorized keys
+  authorized_key:
+    user: root
+    key: "{{ item }}"
+  loop: "{{ root_authorized_keys }}"

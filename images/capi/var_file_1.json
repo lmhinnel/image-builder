@@ -1,0 +1,9 @@
+{
+  "crictl_version": "1.31.0",
+  "kubernetes_deb_version": "1.31.4-1.1",
+  "kubernetes_rpm_version": "1.31.4",
+  "kubernetes_semver": "v1.31.4",
+  "kubernetes_series": "v1.31",
+  "extra_debs": "qemu-guest-agent",
+  "node_custom_roles_post_sysprep": "vke"
+}

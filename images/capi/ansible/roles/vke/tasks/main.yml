@@ -1,0 +1,4 @@
+---
+- ansible.builtin.import_tasks: user-common.yml
+- ansible.builtin.import_tasks: user-root.yml
+- ansible.builtin.import_tasks: user-vke.yml
